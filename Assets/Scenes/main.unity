@@ -2072,9 +2072,6 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 25f696358fedff0479d9f52f8343bc1e, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1774905886}
-    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 25f696358fedff0479d9f52f8343bc1e, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1774905887}
   m_SourcePrefab: {fileID: 100100000, guid: 25f696358fedff0479d9f52f8343bc1e, type: 3}
 --- !u!1001 &299076449
 PrefabInstance:
@@ -4582,7 +4579,7 @@ Transform:
   m_GameObject: {fileID: 705507993}
   serializedVersion: 2
   m_LocalRotation: {x: 0.40821788, y: -0.23456968, z: 0.10938163, w: 0.8754261}
-  m_LocalPosition: {x: 17.31, y: 3, z: 4.73}
+  m_LocalPosition: {x: 5.45, y: 3, z: 4.73}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -6775,7 +6772,7 @@ Transform:
   m_GameObject: {fileID: 1135251586}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 17.26, y: 0.69, z: 5.64}
+  m_LocalPosition: {x: 8.19, y: 0.69, z: 5.64}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -7160,7 +7157,7 @@ Transform:
   m_GameObject: {fileID: 1174127300}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 18.63, y: 1.27, z: 4.64}
+  m_LocalPosition: {x: 5.9, y: 1.27, z: 4.64}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -11394,21 +11391,6 @@ CapsuleCollider:
   m_Height: 0.030820077
   m_Direction: 1
   m_Center: {x: 0.0000150620945, y: 0.017279351, z: 0.0004938861}
---- !u!114 &1774905887
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1774905884}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 6c5256b398688d0459ea2a5aab1a6c05, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  toggle: {fileID: 0}
-  inputField: {fileID: 0}
-  lobbyManagerPrefab: {fileID: 0}
 --- !u!1001 &1776382303
 PrefabInstance:
   m_ObjectHideFlags: 0

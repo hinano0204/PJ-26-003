@@ -1,61 +1,90 @@
+
 using Unity.Netcode;
 using Unity.Netcode.Transports.UTP;
 using UnityEngine;
-using UnityEngine.SceneManagement;
 using UnityEngine.UI;
-
+using System.Net;
+using System.Net.Sockets;
 
 public class Director : MonoBehaviour
 {
-    public GameObject toggle;     // ホストのチェックボックス
-    public GameObject inputField; // IPアドレスの入力欄
-    public GameObject lobbyManagerPrefab; // ロビーの参加者リストを管理するネットワークプレハブ
+    public GameObject toggle;
+    public GameObject inputField;
+    public GameObject lobbyManagerPrefab;
 
     void Start()
     {
         string ipAddress = "";
-        // ビルド版は物理IPアドレスを自動取得
-        var host = System.Net.Dns.GetHostEntry(System.Net.Dns.GetHostName());
+
+        // 自分のIPv4アドレスを取得
+        var host = Dns.GetHostEntry(Dns.GetHostName());
+
         foreach (var ip in host.AddressList)
         {
-            if (ip.AddressFamily == System.Net.Sockets.AddressFamily.InterNetwork)
+            if (ip.AddressFamily == AddressFamily.InterNetwork)
             {
                 ipAddress = ip.ToString();
                 break;
             }
         }
+
         inputField.GetComponent<InputField>().text = ipAddress;
     }
 
-    // ログインボタンがクリックされたときの処理
+    // ログインボタンがクリックされたとき
     public void OnClick()
     {
-        // InputFieldのテキストからIPアドレスを取得
         string ipAddress = inputField.GetComponent<InputField>().text;
 
-        // UTPトランスポートにIPアドレスを設定
-        var transport = NetworkManager.Singleton.GetComponent<UnityTransport>();
+        var networkManager = NetworkManager.Singleton;
+
+        // 既に起動している場合は処理しない
+        if (networkManager.IsListening)
+        {
+            Debug.LogWarning("既にネットワークが起動しています。");
+            return;
+        }
+
+        // IPアドレスを設定
+        var transport = networkManager.GetComponent<UnityTransport>();
+
         transport.SetConnectionData(ipAddress, 7777);
 
-        // トグルのチェック状態を確認してホストかクライアントかを決定
         bool isHost = toggle.GetComponent<Toggle>().isOn;
 
         if (isHost)
         {
             // ホストとして起動
-            NetworkManager.Singleton.StartHost();
+            if (networkManager.StartHost())
+            {
+                Debug.Log("ホスト起動成功");
 
-            // ロビーの参加者リストを管理するネットワークオブジェクトを生成
-            var lobbyManagerObject = Instantiate(lobbyManagerPrefab);
-            lobbyManagerObject.GetComponent<NetworkObject>().Spawn();
+                // LobbyManagerを生成
+                var lobbyManagerObject = Instantiate(lobbyManagerPrefab);
+
+                lobbyManagerObject.GetComponent<NetworkObject>().Spawn();
+            }
+            else
+            {
+                Debug.LogError("ホスト起動失敗");
+                return;
+            }
         }
         else
         {
             // クライアントとして起動
-            NetworkManager.Singleton.StartClient();
+            if (networkManager.StartClient())
+            {
+                Debug.Log("クライアント接続開始");
+            }
+            else
+            {
+                Debug.LogError("クライアント起動失敗");
+                return;
+            }
         }
 
-        // ログイン画面からロビー画面へ切り替える（Gameシーンへの遷移はロビーのスタートボタンで行う）
+        // ロビー画面を表示
         LobbyUI.Instance.ShowLobby();
     }
 }
