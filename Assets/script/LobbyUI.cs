@@ -110,8 +110,8 @@ public class LobbyUI : MonoBehaviour
     private string[] gameScenes =
     {
         "main",
-        "sub",
-        "Game3"
+        "next",
+        "main3D"
     };
 
     private LobbyManager m_LobbyManager;
