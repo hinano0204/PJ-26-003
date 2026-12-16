@@ -1,5 +1,9 @@
 fileFormatVersion: 2
+<<<<<<< HEAD
 guid: d0860d9f64c720349b5a614e6e85831b
+=======
+guid: 2a1898f4eff6bf34c8bc59929ce3a995
+>>>>>>> a4c090d (Add.なんのやつ？)
 TextScriptImporter:
   externalObjects: {}
   userData: 
